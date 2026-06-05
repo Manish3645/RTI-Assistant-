@@ -1,0 +1,18 @@
+# Minimal git-cliff configuration
+[git]
+tag-pattern = "v*"
+
+[conventional]
+commit-types = [
+  { type = "feat", section = "Added" },
+  { type = "fix", section = "Fixed" },
+  { type = "docs", section = "Documentation" },
+  { type = "style", section = "Style" },
+  { type = "refactor", section = "Changed" },
+  { type = "perf", section = "Performance" },
+  { type = "test", section = "Tests" },
+  { type = "chore", section = "Chore" }
+]
+
+[output]
+path = "CHANGELOG.md"

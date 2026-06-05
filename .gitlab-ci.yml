@@ -1,0 +1,60 @@
+stages:
+  - lint
+  - format
+  - type
+  - changelog
+  - test
+
+ruff-lint:
+  stage: lint
+  image: python:3.11
+  before_script:
+    - pip install -r requirements.txt
+  script:
+    - ruff check .
+
+ruff-format:
+  stage: format
+  image: python:3.11
+  before_script:
+    - pip install -r requirements.txt
+  script:
+    - ruff format --check .
+
+mypy:
+  stage: type
+  image: python:3.11
+  before_script:
+    - pip install -r requirements.txt
+  script:
+    - mypy .
+
+changelog:
+  stage: changelog
+  image: rust:1.73
+  before_script:
+    - rustc --version || true
+    - cargo install git-cliff --locked || true
+  script:
+    - git config --global --add safe.directory "$CI_PROJECT_DIR"
+    - git-cliff -o CHANGELOG.md || true
+  artifacts:
+    paths:
+      - CHANGELOG.md
+
+test:
+  stage: test
+  image: python:3.11
+
+  before_script:
+    - pip install -r requirements.txt
+    - pip install pytest pytest-cov
+
+  script:
+    - pytest --cov=. --cov-report=xml
+
+  artifacts:
+    reports:
+      coverage_report:
+        coverage_format: cobertura
+        path: coverage.xml
