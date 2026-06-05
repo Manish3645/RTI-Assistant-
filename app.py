@@ -232,6 +232,8 @@ for idx, item in enumerate(st.session_state.history):
                         f"📄 {os.path.basename(source)}"
                     )
 
+                    st.write("Source path:", source)
+
                     with open(source, "rb") as file:
 
                         st.download_button(
